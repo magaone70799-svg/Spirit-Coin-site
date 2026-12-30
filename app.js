@@ -20,17 +20,17 @@ let operationMode = 'deposit';
 const snowLayer = document.createElement('div');
 snowLayer.className = 'snow-layer';
 snowLayer.setAttribute('aria-hidden', 'true');
-const snowCount = window.matchMedia('(max-width: 650px)').matches ? 15 : 27;
+const snowCount = window.matchMedia('(max-width: 650px)').matches ? 32 : 58;
 for (let index = 0; index < snowCount; index += 1) {
   const flake = document.createElement('span');
   flake.className = 'snowflake';
-  flake.textContent = index % 4 === 0 ? '✦' : '❄';
+  flake.textContent = index % 5 === 0 ? '✧' : '❄';
   flake.style.left = `${(index * 37 + 9) % 100}%`;
-  flake.style.setProperty('--flake-size', `${9 + (index % 4) * 3}px`);
-  flake.style.setProperty('--flake-drift', `${(index % 2 ? 1 : -1) * (18 + index % 5 * 8)}px`);
-  flake.style.setProperty('--flake-duration', `${13 + index % 9}s`);
-  flake.style.animationDelay = `${-(index % 17)}s`;
-  flake.style.opacity = `${0.32 + (index % 5) * 0.1}`;
+  flake.style.setProperty('--flake-size', `${12 + (index % 5) * 3}px`);
+  flake.style.setProperty('--flake-drift', `${(index % 2 ? 1 : -1) * (25 + index % 6 * 11)}px`);
+  flake.style.setProperty('--flake-duration', `${10 + index % 10}s`);
+  flake.style.animationDelay = `${-(index % 19)}s`;
+  flake.style.opacity = `${0.58 + (index % 5) * 0.08}`;
   snowLayer.append(flake);
 }
 document.body.append(snowLayer);
