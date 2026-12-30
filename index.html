@@ -23,6 +23,8 @@
       <nav class="nav" aria-label="Основная навигация">
         <a class="nav-home active" href="#home" id="home-link">Главная</a>
         <a href="#about" id="about-link">О нас</a>
+        <a href="#markets" id="markets-link">Курсы</a>
+        <a href="#faq" id="faq-link">Вопросы</a>
       </nav>
       <div class="header-actions" id="guest-actions">
         <button class="text-button" data-auth="login">Войти</button>
@@ -77,7 +79,74 @@
         <article class="feature"><div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#shield"/></svg></span><span class="number">02</span></div><h3>Защита аккаунта</h3><p>Пароль и защищённая сессия для входа в аккаунт.</p></article>
         <article class="feature"><div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#layers"/></svg></span><span class="number">03</span></div><h3>Простой интерфейс</h3><p>Понятная структура на компьютере и телефоне.</p></article>
       </div>
+      <div class="office">
+        <div class="office-copy">
+          <div class="eyebrow muted"><span class="line-mark"></span> НАШ ОФИС</div>
+          <h3>Москва-Сити<span class="title-dot">.</span></h3>
+          <p>Башня «Федерация», 50 этаж</p>
+          <a class="office-phone" href="tel:+79604204242">+7 (960) 420-42-42 <svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="office-map-link" href="https://yandex.com/maps/213/moscow/?ll=37.538665%2C55.749177&amp;mode=search&amp;oid=1335494807&amp;ol=biz&amp;z=17.08" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a>
+        </div>
+        <iframe class="office-map" title="Башня Федерация на Яндекс Картах" src="https://yandex.com/map-widget/v1/?ll=37.538665%2C55.749177&amp;mode=search&amp;oid=1335494807&amp;ol=biz&amp;z=17.08&amp;lang=ru_RU" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="since"><span class="since-year">1999</span><p><strong>Работаем с июля 1999 года.</strong></p></div>
     </section>
+  </main>
+  <main class="wrap page-section markets-page" id="markets" hidden>
+    <div class="eyebrow"><span class="status-dot"></span> РЫНОК В РЕАЛЬНОМ ВРЕМЕНИ</div>
+    <h1>Курсы<span class="title-dot">.</span></h1>
+    <p class="description page-intro">Графики USDT, Bitcoin и Ethereum. Данные показывает TradingView, они могут обновляться с задержкой.</p>
+    <div class="market-grid">
+      <article class="market-card">
+        <div class="market-heading"><span class="asset-icon usdt">₮</span><div><h2>Tether</h2><p>USDT / USD</p></div><span class="market-code">USDT</span></div>
+        <div class="tradingview-slot">
+          <div class="tradingview-widget-container" style="height:100%;width:100%">
+            <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"KRAKEN:USDTUSD","interval":"60","timezone":"Etc/UTC","theme":"light","style":"1","locale":"ru","enable_publishing":false,"allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script>
+          </div>
+        </div>
+        <a class="market-source" href="https://www.tradingview.com/symbols/USDTUSD/?exchange=KRAKEN" target="_blank" rel="noopener noreferrer">Источник: TradingView ↗</a>
+      </article>
+      <article class="market-card">
+        <div class="market-heading"><span class="asset-icon btc">₿</span><div><h2>Bitcoin</h2><p>BTC / USDT</p></div><span class="market-code">BTC</span></div>
+        <div class="tradingview-slot">
+          <div class="tradingview-widget-container" style="height:100%;width:100%">
+            <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"BINANCE:BTCUSDT","interval":"60","timezone":"Etc/UTC","theme":"light","style":"1","locale":"ru","enable_publishing":false,"allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script>
+          </div>
+        </div>
+        <a class="market-source" href="https://www.tradingview.com/symbols/BTCUSDT/" target="_blank" rel="noopener noreferrer">Источник: TradingView ↗</a>
+      </article>
+      <article class="market-card">
+        <div class="market-heading"><span class="asset-icon eth">◆</span><div><h2>Ethereum</h2><p>ETH / USDT</p></div><span class="market-code">ETH</span></div>
+        <div class="tradingview-slot">
+          <div class="tradingview-widget-container" style="height:100%;width:100%">
+            <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"BINANCE:ETHUSDT","interval":"60","timezone":"Etc/UTC","theme":"light","style":"1","locale":"ru","enable_publishing":false,"allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script>
+          </div>
+        </div>
+        <a class="market-source" href="https://www.tradingview.com/symbols/ETHUSDT/" target="_blank" rel="noopener noreferrer">Источник: TradingView ↗</a>
+      </article>
+    </div>
+    <p class="market-note">Курсы приведены для ознакомления. USDT стремится сохранять привязку к доллару, но его рыночная цена тоже может отклоняться. Графики не являются гарантией курса.</p>
+  </main>
+  <main class="wrap page-section faq-page" id="faq" hidden>
+    <div class="eyebrow"><span class="status-dot"></span> ПОМОЩЬ</div>
+    <h1>Вопросы<span class="title-dot">.</span></h1>
+    <p class="description page-intro">Коротко о том, как сейчас работает демоверсия Spirit Coin.</p>
+    <div class="faq-list">
+      <details class="faq-item"><summary><span class="faq-number">01</span> Что такое Spirit Coin?</summary><p>Spirit Coin сейчас представляет собой демонстрационный сайт с примером интерфейса кошелька. Он не подключён к блокчейнам и не хранит криптовалюту.</p></details>
+      <details class="faq-item"><summary><span class="faq-number">02</span> Как зарегистрироваться?</summary><p>Откройте «Регистрация», укажите имя, электронную почту и тестовый пароль длиной от 8 символов. В публичной версии демоаккаунт сохранится только в этом браузере. Не используйте свой настоящий пароль.</p></details>
+      <details class="faq-item"><summary><span class="faq-number">03</span> Как войти в аккаунт?</summary><p>Нажмите «Войти» и введите почту с паролем, которые использовали для деморегистрации в этом же браузере. Данные между устройствами не синхронизируются.</p></details>
+      <details class="faq-item"><summary><span class="faq-number">04</span> Как пополнить кошелёк?</summary><p>Никак: в текущей демоверсии пополнение отключено, адреса для получения средств не создаются. Не отправляйте криптовалюту на адреса, которые не относятся к Spirit Coin.</p></details>
+      <details class="faq-item"><summary><span class="faq-number">05</span> Можно отправить или вывести криптовалюту?</summary><p>Нет. Отправка и вывод сейчас недоступны. В интерфейсе нет подключения к сетям Bitcoin, Ethereum или другим блокчейнам.</p></details>
+      <details class="faq-item"><summary><span class="faq-number">06</span> Есть ли комиссии?</summary><p>В демоверсии нет операций, поэтому Spirit Coin не взимает комиссию за пополнение или вывод. Сетевые комиссии блокчейнов здесь не рассчитываются.</p></details>
+      <details class="faq-item"><summary><span class="faq-number">07</span> Есть ли гарантия сохранности или доходности?</summary><p>Нет гарантий сохранности криптоактивов или инвестиционной доходности. Spirit Coin не принимает и не хранит средства, а курс криптовалют может меняться. Даже привязка USDT к доллару не исключает отклонения рыночной цены.</p></details>
+      <details class="faq-item"><summary><span class="faq-number">08</span> Что показывают графики курсов?</summary><p>Это рыночные графики USDT к доллару и Bitcoin и Ethereum к USDT, встроенные через TradingView. Это сторонние справочные данные, а не баланс аккаунта или цена сделки Spirit Coin.</p></details>
+      <details class="faq-item"><summary><span class="faq-number">09</span> Нужна ли мне seed-фраза или приватный ключ?</summary><p>Для демоверсии нет: она не создаёт адреса и ключи. Никогда не сообщайте seed-фразу или приватный ключ по телефону, почте или в чате. Подробнее о фразах восстановления — в <a href="https://www.ledger.com/academy/basic-basics/2-how-to-own-crypto/whats-a-secret-recovery-phrase" target="_blank" rel="noopener noreferrer">справке Ledger</a>.</p></details>
+      <details class="faq-item"><summary><span class="faq-number">10</span> Что делать, если забыл пароль или сменил браузер?</summary><p>Демоаккаунт не восстанавливается на сервере и доступен только в браузере, где его создали. Если очистить данные сайта, аккаунт может пропасть. Создайте новый демоаккаунт в текущем браузере.</p></details>
+    </div>
+    <p class="faq-sources">Формулировки вопросов составлены для Spirit Coin на основе типичных тем справочных центров криптокошельков. Для общего ознакомления: <a href="https://www.coinbase.com/learn/crypto-basics/what-is-a-stablecoin" target="_blank" rel="noopener noreferrer">Coinbase о стейблкоинах</a> и <a href="https://www.ledger.com/academy/basic-basics/2-how-to-own-crypto/whats-a-secret-recovery-phrase" target="_blank" rel="noopener noreferrer">Ledger о фразе восстановления</a>.</p>
   </main>
   <main id="dashboard" class="wrap dashboard" hidden>
     <div class="eyebrow"><span class="status-dot"></span> ЛИЧНЫЙ КАБИНЕТ</div>

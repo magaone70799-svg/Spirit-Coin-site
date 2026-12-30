@@ -4,6 +4,7 @@ const form = byId('auth-form');
 let mode = 'login';
 let user = null;
 let walletVisible = false;
+let currentPage = 'home';
 const staticMode = location.hostname.endsWith('.github.io');
 const accountsKey = 'spirit_coin_demo_accounts_v1';
 const sessionKey = 'spirit_coin_demo_session_v1';
@@ -86,24 +87,31 @@ function render() {
   byId('user-actions').hidden = !user;
   byId('guest-hero').hidden = !!user;
   byId('user-hero').hidden = !user;
-  byId('landing').hidden = walletVisible && !!user;
+  byId('landing').hidden = (walletVisible && !!user) || currentPage !== 'home';
+  byId('markets').hidden = walletVisible || currentPage !== 'markets';
+  byId('faq').hidden = walletVisible || currentPage !== 'faq';
   byId('dashboard').hidden = !walletVisible || !user;
   byId('welcome').textContent = user ? 'Здравствуйте, ' + user.name + '.' : '';
   if (staticMode) byId('dashboard-notice').textContent = 'Демо-режим. Аккаунт хранится только в этом браузере. Реальные балансы и переводы не подключены.';
-  byId('about-link').classList.toggle('active', !walletVisible && location.hash === '#about');
-  byId('home-link').classList.toggle('active', !walletVisible && location.hash !== '#about');
+  byId('about-link').classList.toggle('active', !walletVisible && currentPage === 'home' && location.hash === '#about');
+  byId('home-link').classList.toggle('active', !walletVisible && currentPage === 'home' && location.hash !== '#about');
+  byId('markets-link').classList.toggle('active', !walletVisible && currentPage === 'markets');
+  byId('faq-link').classList.toggle('active', !walletVisible && currentPage === 'faq');
 }
 function showWallet() {
   if (!user) return;
   walletVisible = true;
+  currentPage = 'home';
   history.pushState(null, '', '#wallet');
   render();
   window.scrollTo(0, 0);
 }
 function syncLocation() {
   walletVisible = location.hash === '#wallet' && !!user;
+  currentPage = location.hash === '#markets' ? 'markets' : location.hash === '#faq' ? 'faq' : 'home';
   render();
   if (location.hash === '#about' && !walletVisible) byId('about').scrollIntoView();
+  else if (currentPage !== 'home') window.scrollTo(0, 0);
 }
 document.querySelectorAll('[data-auth]').forEach(button => button.addEventListener('click', () => openAuth(button.dataset.auth)));
 byId('close-dialog').addEventListener('click', () => dialog.close());
@@ -137,15 +145,19 @@ byId('logout').addEventListener('click', async () => {
     window.scrollTo(0, 0);
   } catch { alert('Не удалось выйти. Проверьте соединение и повторите попытку.'); }
 });
-for (const id of ['home-link', 'about-link', 'brand']) {
+for (const id of ['home-link', 'about-link', 'markets-link', 'faq-link', 'brand']) {
   byId(id).addEventListener('click', event => {
     event.preventDefault();
     const about = id === 'about-link';
+    const markets = id === 'markets-link';
+    const faq = id === 'faq-link';
     walletVisible = false;
-    history.pushState(null, '', about ? '#about' : (staticMode ? location.pathname : '/'));
+    currentPage = markets ? 'markets' : faq ? 'faq' : 'home';
+    const fragment = about ? '#about' : markets ? '#markets' : faq ? '#faq' : '';
+    history.pushState(null, '', fragment || (staticMode ? location.pathname : '/'));
     render();
     if (about) byId('about').scrollIntoView({ behavior: 'smooth' });
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
+    else window.scrollTo({ top: 0, behavior: currentPage === 'home' ? 'smooth' : 'instant' });
   });
 }
 window.addEventListener('popstate', syncLocation);

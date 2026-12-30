@@ -22,10 +22,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .header-inner { min-height: 84px; display: flex; align-items: center; gap: 48px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 27px; font-weight: 750; letter-spacing: -1.6px; }
 .brand img { object-fit: contain; }
-.nav { display: flex; align-items: center; gap: 30px; margin-left: auto; align-self: stretch; }
+.nav { display: flex; align-items: center; gap: 24px; margin-left: auto; align-self: stretch; }
 .nav a { display: flex; align-items: center; position: relative; font-size: 15px; color: var(--muted); font-weight: 550; }
 .nav a.active, .nav a:hover { color: var(--ink); }
-.nav a.active::after { content: ""; height: 3px; background: var(--ink); position: absolute; bottom: -1px; left: 0; right: 0; border-radius: 3px 3px 0 0; }
 .header-actions, .hero-actions { display: flex; align-items: center; gap: 12px; }
 .text-button, .link-button { border: 0; background: none; color: var(--ink); font-weight: 600; }
 .text-button { padding: 10px 8px; }
@@ -69,6 +68,44 @@ h1 { font-size: clamp(56px, 6.3vw, 94px); line-height: 1.04; letter-spacing: -.0
 h2 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.12; letter-spacing: -.055em; font-weight: 720; }
 .section-heading h2 { margin-top: 8px; }
 .section-heading > p { max-width: 490px; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.office { display: grid; grid-template-columns: .76fr 1.24fr; gap: 24px; align-items: stretch; margin-top: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.office-copy { padding: 23px 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.office-copy h3 { margin-top: 20px; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.05em; }
+.office-copy > p { margin-top: 7px; color: var(--muted); font-size: 16px; }
+.office-phone { display: inline-flex; align-items: center; gap: 8px; margin-top: 19px; font-size: 18px; font-weight: 700; }
+.office-phone .icon { width: 17px; height: 17px; transform: rotate(-45deg); }
+.office-map-link { display: inline-block; margin-top: 15px; color: #536d2e; text-decoration: underline; text-underline-offset: 3px; font-weight: 650; font-size: 14px; }
+.office-map { display: block; width: 100%; min-height: 235px; height: 100%; border: 0; background: #edf0e7; }
+.since { display: flex; align-items: center; gap: 17px; margin-top: 16px; padding: 17px 20px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+.since-year { color: #91b447; font-size: 27px; font-weight: 760; letter-spacing: -.06em; }
+.since p { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.since strong { color: var(--ink); }
+.page-section { min-height: 65vh; padding-block: 51px 70px; }
+.page-section > h1 { margin-top: 14px; }
+.page-intro { max-width: 720px; margin-top: 13px; }
+.market-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 27px; }
+.market-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: #fff; }
+.market-heading { display: flex; align-items: center; gap: 10px; min-height: 67px; padding: 12px 14px; }
+.market-heading h2 { font-size: 18px; letter-spacing: -.035em; }
+.market-heading p { color: var(--muted); margin-top: 2px; font-size: 12px; }
+.market-code { margin-left: auto; color: #737c6e; font-size: 12px; font-weight: 750; letter-spacing: 1px; }
+.asset-icon.usdt { background: #dcebc6; color: #376b54; font-size: 19px; }
+.tradingview-slot { height: 350px; width: 100%; border-top: 1px solid #edf0e9; }
+.tradingview-widget-container { height: 100%; width: 100%; }
+.market-source { display: block; padding: 8px 14px 12px; font-size: 12px; color: var(--muted); }
+.market-source:hover { color: var(--ink); }
+.market-note { margin-top: 14px; padding: 13px 15px; border-left: 3px solid #91b447; color: var(--muted); background: #eff3e8; font-size: 13px; line-height: 1.5; }
+.faq-list { margin-top: 26px; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { display: flex; gap: 16px; align-items: center; list-style: none; cursor: pointer; padding: 19px 3px; font-size: 18px; line-height: 1.4; font-weight: 650; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; margin-left: auto; font-size: 24px; font-weight: 400; color: #70864b; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-number { min-width: 25px; font-size: 11px; color: #78866b; letter-spacing: .5px; font-variant-numeric: tabular-nums; }
+.faq-item > p { max-width: 800px; padding: 0 42px 19px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.faq-item > p a, .faq-sources a { color: #516e2b; text-decoration: underline; text-underline-offset: 2px; }
+.faq-sources { margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.nav a.active::after { content: ""; height: 3px; background: var(--ink); position: absolute; bottom: -1px; left: 0; right: 0; border-radius: 3px 3px 0 0; }
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .feature { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 21px 22px; }
 .feature-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }
@@ -108,7 +145,8 @@ input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #be
 @media (max-width: 850px) {
   .wrap { width: min(100% - 48px, 1200px); }
   .header-inner { gap: 22px; }
-  .nav { gap: 16px; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 14px; }
   .hero { gap: 24px; padding-block: 36px; }
   .hero h1 { font-size: clamp(42px, 6.5vw, 58px); }
   .hero-art { height: 320px; }
@@ -138,6 +176,15 @@ input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #be
   .features { grid-template-columns: 1fr; gap: 9px; }
   .feature { padding: 16px; }
   .feature-top { margin-bottom: 10px; }
+  .office { grid-template-columns: 1fr; gap: 0; }
+  .office-copy { padding: 19px; }
+  .office-copy h3 { margin-top: 13px; }
+  .office-map { min-height: 230px; }
+  .market-grid { grid-template-columns: 1fr; gap: 12px; }
+  .page-section { padding-block: 32px 45px; }
+  .tradingview-slot { height: 320px; }
+  .faq-item summary { gap: 12px; font-size: 16px; padding-block: 16px; }
+  .faq-item > p { padding-left: 38px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
