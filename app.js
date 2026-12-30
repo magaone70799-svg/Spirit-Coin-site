@@ -8,6 +8,14 @@ let currentPage = 'home';
 const staticMode = location.hostname.endsWith('.github.io');
 const accountsKey = 'spirit_coin_demo_accounts_v1';
 const sessionKey = 'spirit_coin_demo_session_v1';
+const walletKey = 'spirit_coin_demo_wallet_v1';
+const demoPrices = { BTC: 65000, ETH: 3200, USDT: 1 };
+const demoAssets = [
+  { code: 'BTC', name: 'Bitcoin', icon: '₿', className: 'btc', unit: 'BTC' },
+  { code: 'ETH', name: 'Ethereum', icon: '◆', className: 'eth', unit: 'ETH' },
+  { code: 'USDT', name: 'Tether', icon: '₮', className: 'usdt', unit: 'USDT' }
+];
+let operationMode = 'deposit';
 
 async function localAuth(path, body) {
   const accounts = JSON.parse(localStorage.getItem(accountsKey) || '{}');
@@ -92,11 +100,68 @@ function render() {
   byId('faq').hidden = walletVisible || currentPage !== 'faq';
   byId('dashboard').hidden = !walletVisible || !user;
   byId('welcome').textContent = user ? 'Здравствуйте, ' + user.name + '.' : '';
-  if (staticMode) byId('dashboard-notice').textContent = 'Демо-режим. Аккаунт хранится только в этом браузере. Реальные балансы и переводы не подключены.';
+  if (staticMode) byId('dashboard-notice').textContent = 'Это демонстрация: профиль и тестовая история хранятся только в этом браузере. Балансы и операции не подключены к блокчейну.';
+  if (user && walletVisible) renderWallet();
   byId('about-link').classList.toggle('active', !walletVisible && currentPage === 'home' && location.hash === '#about');
   byId('home-link').classList.toggle('active', !walletVisible && currentPage === 'home' && location.hash !== '#about');
   byId('markets-link').classList.toggle('active', !walletVisible && currentPage === 'markets');
   byId('faq-link').classList.toggle('active', !walletVisible && currentPage === 'faq');
+}
+function readWallet() {
+  if (!user) return { balances: { BTC: 0.012, ETH: 0.35, USDT: 1200 }, transactions: [] };
+  const all = JSON.parse(localStorage.getItem(walletKey) || '{}');
+  if (!all[user.email]) {
+    all[user.email] = { balances: { BTC: 0.012, ETH: 0.35, USDT: 1200 }, transactions: [] };
+    localStorage.setItem(walletKey, JSON.stringify(all));
+  }
+  return all[user.email];
+}
+function saveWallet(data) {
+  const all = JSON.parse(localStorage.getItem(walletKey) || '{}');
+  all[user.email] = data;
+  localStorage.setItem(walletKey, JSON.stringify(all));
+}
+function formatAmount(value, digits = 6) {
+  return new Intl.NumberFormat('ru-RU', { maximumFractionDigits: digits }).format(value);
+}
+function renderWallet() {
+  const data = readWallet();
+  const assetList = byId('asset-list');
+  assetList.replaceChildren();
+  let total = 0;
+  for (const asset of demoAssets) {
+    const amount = Number(data.balances[asset.code] || 0);
+    total += amount * demoPrices[asset.code];
+    const row = document.createElement('div');
+    row.className = 'asset';
+    row.innerHTML = `<span class="asset-icon ${asset.className}">${asset.icon}</span><strong>${asset.name}</strong><span>${formatAmount(amount)} ${asset.unit}</span>`;
+    assetList.append(row);
+  }
+  byId('total-balance').textContent = '$' + total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const history = byId('transactions');
+  history.replaceChildren();
+  if (!data.transactions.length) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-history';
+    empty.textContent = 'Пока нет демоопераций. Пополните условный баланс, чтобы посмотреть, как выглядит история.';
+    history.append(empty);
+  } else {
+    for (const item of [...data.transactions].reverse()) {
+      const row = document.createElement('div');
+      row.className = 'transaction';
+      const info = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = item.type === 'deposit' ? 'Демо-пополнение' : 'Демо-отправка';
+      const meta = document.createElement('small');
+      meta.textContent = `${item.date} · ${item.recipient || 'Тестовая запись'}`;
+      info.append(title, meta);
+      const amount = document.createElement('strong');
+      amount.className = item.type === 'deposit' ? 'amount-positive' : 'amount-negative';
+      amount.textContent = `${item.type === 'deposit' ? '+' : '−'}${formatAmount(item.amount)} ${item.asset}`;
+      row.append(info, amount);
+      history.append(row);
+    }
+  }
 }
 function showWallet() {
   if (!user) return;
@@ -117,6 +182,13 @@ document.querySelectorAll('[data-auth]').forEach(button => button.addEventListen
 byId('close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 byId('switch-auth').addEventListener('click', () => setMode(mode === 'login' ? 'register' : 'login'));
+document.querySelector('.password-toggle').addEventListener('click', event => {
+  const input = form.elements.password;
+  const visible = input.type === 'password';
+  input.type = visible ? 'text' : 'password';
+  event.currentTarget.textContent = visible ? 'Скрыть' : 'Показать';
+  event.currentTarget.setAttribute('aria-label', visible ? 'Скрыть пароль' : 'Показать пароль');
+});
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const submit = byId('submit-auth');
@@ -124,6 +196,7 @@ form.addEventListener('submit', async event => {
   byId('form-error').textContent = '';
   try {
     const data = Object.fromEntries(new FormData(form));
+    if (mode === 'register' && String(data.name || '').trim().length < 2) throw new Error('Имя должно содержать хотя бы 2 символа.');
     const result = await api(mode, data);
     user = result.user;
     dialog.close();
@@ -133,6 +206,70 @@ form.addEventListener('submit', async event => {
     byId('form-error').textContent = error.message || 'Ошибка соединения.';
   } finally { submit.disabled = false; }
 });
+const operationDialog = byId('operation-dialog');
+const operationForm = byId('operation-form');
+document.querySelectorAll('[data-wallet-action]').forEach(button => button.addEventListener('click', () => {
+  operationMode = button.dataset.walletAction;
+  byId('operation-title').textContent = operationMode === 'deposit' ? 'Демо-пополнение' : 'Демо-отправка';
+  byId('operation-description').textContent = operationMode === 'deposit'
+    ? 'Добавьте условные монеты к своему демобалансу.'
+    : 'Вычтите условные монеты и добавьте тестовую запись в историю.';
+  byId('recipient-field').hidden = operationMode !== 'send';
+  operationForm.elements.recipient.required = operationMode === 'send';
+  byId('operation-error').textContent = '';
+  operationForm.reset();
+  operationDialog.showModal();
+  operationForm.elements.amount.focus();
+}));
+byId('close-operation').addEventListener('click', () => operationDialog.close());
+operationDialog.addEventListener('click', event => { if (event.target === operationDialog) operationDialog.close(); });
+operationForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const amount = Number(operationForm.elements.amount.value);
+  const asset = operationForm.elements.asset.value;
+  const error = byId('operation-error');
+  error.textContent = '';
+  if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000000) { error.textContent = 'Укажите положительное количество до 1 000 000 000.'; return; }
+  const data = readWallet();
+  const balance = Number(data.balances[asset] || 0);
+  if (operationMode === 'send' && amount > balance) { error.textContent = 'На демобалансе недостаточно условных средств.'; return; }
+  data.balances[asset] = balance + (operationMode === 'deposit' ? amount : -amount);
+  data.transactions.push({ type: operationMode, asset, amount, recipient: operationMode === 'send' ? operationForm.elements.recipient.value.trim() : '', date: new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' }).format(new Date()) });
+  saveWallet(data);
+  operationDialog.close();
+  renderWallet();
+});
+byId('clear-history').addEventListener('click', () => {
+  if (!user) return;
+  const data = readWallet();
+  data.transactions = [];
+  saveWallet(data);
+  renderWallet();
+});
+const chartPeriods = { '60': { interval: '15', range: '1D' }, D: { interval: '60', range: '1W' }, W: { interval: 'D', range: '1M' } };
+document.querySelectorAll('.period-button').forEach(button => button.addEventListener('click', () => {
+  const period = chartPeriods[button.dataset.interval];
+  document.querySelectorAll('.period-button').forEach(item => {
+    const active = item === button;
+    item.classList.toggle('active', active);
+    item.setAttribute('aria-pressed', String(active));
+  });
+  document.querySelectorAll('.tradingview-widget-container').forEach(container => {
+    const slot = container.closest('.tradingview-slot');
+    const oldScript = container.querySelector('script');
+    let symbol = 'KRAKEN:USDTUSD';
+    try { symbol = JSON.parse(oldScript.textContent).symbol; } catch {}
+    container.remove();
+    slot.innerHTML = '<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div></div>';
+    const fresh = slot.firstElementChild;
+    const script = document.createElement('script');
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    script.async = true;
+    script.textContent = JSON.stringify({ autosize: true, symbol, interval: period.interval, range: period.range, timezone: 'Etc/UTC', theme: 'light', style: '1', locale: 'ru', enable_publishing: false, allow_symbol_change: false, calendar: false, support_host: 'https://www.tradingview.com' });
+    fresh.append(script);
+  });
+  byId('chart-updated').textContent = `Период: ${button.textContent} · графики TradingView`;
+}));
 byId('open-wallet').addEventListener('click', showWallet);
 byId('hero-wallet').addEventListener('click', showWallet);
 byId('logout').addEventListener('click', async () => {

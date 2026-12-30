@@ -75,6 +75,7 @@ h2 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.12; letter-spacing: -.0
 .office-phone { display: inline-flex; align-items: center; gap: 8px; margin-top: 19px; font-size: 18px; font-weight: 700; }
 .office-phone .icon { width: 17px; height: 17px; transform: rotate(-45deg); }
 .office-map-link { display: inline-block; margin-top: 15px; color: #536d2e; text-decoration: underline; text-underline-offset: 3px; font-weight: 650; font-size: 14px; }
+.office-copy > .demo-disclosure { margin-top: 14px; color: #6c7568; font-size: 12px; line-height: 1.5; }
 .office-map { display: block; width: 100%; min-height: 235px; height: 100%; border: 0; background: #edf0e7; }
 .since { display: flex; align-items: center; gap: 17px; margin-top: 16px; padding: 17px 20px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
 .since-year { color: #91b447; font-size: 27px; font-weight: 760; letter-spacing: -.06em; }
@@ -95,6 +96,11 @@ h2 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.12; letter-spacing: -.0
 .market-source { display: block; padding: 8px 14px 12px; font-size: 12px; color: var(--muted); }
 .market-source:hover { color: var(--ink); }
 .market-note { margin-top: 14px; padding: 13px 15px; border-left: 3px solid #91b447; color: var(--muted); background: #eff3e8; font-size: 13px; line-height: 1.5; }
+.chart-controls { display: flex; align-items: center; gap: 7px; margin-top: 22px; color: var(--muted); font-size: 13px; }
+.chart-controls > span:first-child { margin-right: 5px; font-weight: 650; }
+.period-button { min-width: 39px; min-height: 34px; padding: 0 9px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 650; }
+.period-button.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+.chart-updated { margin-left: auto; font-size: 12px; }
 .faq-list { margin-top: 26px; border-top: 1px solid var(--line); }
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary { display: flex; gap: 16px; align-items: center; list-style: none; cursor: pointer; padding: 19px 3px; font-size: 18px; line-height: 1.4; font-weight: 650; }
@@ -128,6 +134,11 @@ dialog::backdrop { background: #17201980; backdrop-filter: blur(3px); }
 form { display: grid; gap: 14px; margin-top: 22px; }
 label { display: grid; gap: 6px; font-size: 14px; font-weight: 650; }
 input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #bec6b7; border-radius: 9px; background: #fff; color: var(--ink); }
+select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #bec6b7; border-radius: 9px; background: #fff; color: var(--ink); }
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 82px; }
+.password-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: #536d2e; font-size: 12px; font-weight: 700; }
+.field-hint { color: var(--muted); font-size: 11px; font-weight: 400; }
 .form-error { color: #a32925; font-size: 14px; }
 .form-error:empty { display: none; }
 .submit { width: 100%; }
@@ -137,6 +148,24 @@ input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #be
 .dashboard h1 { font-size: clamp(44px, 6vw, 80px); margin: 16px 0; }
 .notice { border: 1px solid #bdcfa4; background: #edf4df; border-radius: 12px; padding: 15px 18px; margin-block: 24px 32px; color: #38482b; line-height: 1.5; }
 .dashboard h2 { font-size: 30px; margin-bottom: 15px; }
+.balance-panel { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 22px; padding: 22px; border-radius: 18px; border: 1px solid #cbd9b8; background: linear-gradient(120deg, #f1f7e7, #fff); }
+.balance-panel h2 { margin: 4px 0 0; font-size: clamp(32px, 5vw, 48px); font-variant-numeric: tabular-nums; }
+.balance-panel h2 small { font-size: 14px; letter-spacing: 0; color: var(--muted); }
+.balance-label, .balance-footnote { color: var(--muted); font-size: 13px; }
+.balance-footnote { margin-top: 5px; font-size: 11px; }
+.demo-pill { padding: 7px 10px; border: 1px solid #cbd9b8; border-radius: 999px; background: #fff; color: #4a622d; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.dashboard-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 27px; }
+.history-section { margin-top: 35px; }
+.history-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 13px; }
+.history-heading h2 { margin: 0; }
+.history-heading .link-button { font-size: 13px; }
+.transactions { border-top: 1px solid var(--line); }
+.transaction { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 3px; border-bottom: 1px solid var(--line); }
+.transaction > div { display: grid; gap: 3px; }
+.transaction small, .empty-history { color: var(--muted); font-size: 12px; }
+.transaction > strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.amount-positive { color: #537923; } .amount-negative { color: #873e37; }
+.empty-history { padding: 17px 3px; line-height: 1.5; }
 .asset-list { display: grid; gap: 10px; }
 .asset { display: flex; gap: 14px; align-items: center; background: white; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
 .asset > span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
@@ -181,10 +210,16 @@ input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #be
   .office-copy h3 { margin-top: 13px; }
   .office-map { min-height: 230px; }
   .market-grid { grid-template-columns: 1fr; gap: 12px; }
+  .chart-controls { flex-wrap: wrap; }
+  .chart-updated { width: 100%; margin: 4px 0 0; }
   .page-section { padding-block: 32px 45px; }
   .tradingview-slot { height: 320px; }
   .faq-item summary { gap: 12px; font-size: 16px; padding-block: 16px; }
   .faq-item > p { padding-left: 38px; font-size: 14px; }
+  .balance-panel { padding: 16px; }
+  .dashboard-actions .button { flex: 1 1 100%; }
+  .history-heading { align-items: flex-start; flex-direction: column; }
+  .transaction { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
