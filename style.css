@@ -9,7 +9,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); }
+body { margin: 0; background: radial-gradient(ellipse at 92% 9%, #e8f0df 0, transparent 26%), var(--paper); color: var(--ink); }
 [hidden] { display: none !important; }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -18,7 +18,13 @@ a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #70962b; outline-offset: 3px; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .wrap { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header { position: relative; border-bottom: 1px solid var(--line); }
+.site-header::after { content: ""; position: absolute; z-index: 1; bottom: -3px; left: 0; right: 0; height: 5px; pointer-events: none; background: radial-gradient(circle at 8% 50%, #b75648 0 3px, transparent 3.5px), radial-gradient(circle at 23% 50%, #d2a951 0 3px, transparent 3.5px), radial-gradient(circle at 38% 50%, #728b57 0 3px, transparent 3.5px), radial-gradient(circle at 53% 50%, #b75648 0 3px, transparent 3.5px), radial-gradient(circle at 68% 50%, #d2a951 0 3px, transparent 3.5px), radial-gradient(circle at 83% 50%, #728b57 0 3px, transparent 3.5px), radial-gradient(circle at 98% 50%, #b75648 0 3px, transparent 3.5px); }
+.holiday-note { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 18px; padding: 7px 10px; border: 1px solid #d5dcc8; border-radius: 999px; background: #fffdf6; color: #60734d; font-size: 10px; font-weight: 750; letter-spacing: 1.2px; }
+.holiday-note span { color: #b65b4d; font-size: 12px; }
+.snow-layer { position: fixed; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
+.snowflake { position: absolute; top: -24px; color: #fff; font-size: var(--flake-size); line-height: 1; text-shadow: 0 1px 3px #879caa80; animation: snowfall var(--flake-duration) linear infinite; will-change: transform; }
+@keyframes snowfall { from { transform: translate3d(0, -5vh, 0) rotate(0deg); } to { transform: translate3d(var(--flake-drift), 110vh, 0) rotate(280deg); } }
 .header-inner { min-height: 84px; display: flex; align-items: center; gap: 48px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 27px; font-weight: 750; letter-spacing: -1.6px; }
 .brand img { object-fit: contain; }
@@ -227,4 +233,5 @@ select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #b
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+  .snow-layer { display: none; }
 }
