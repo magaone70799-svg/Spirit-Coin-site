@@ -88,6 +88,9 @@ h2 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.12; letter-spacing: -.0
 .market-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: #fff; }
 .market-heading { display: flex; align-items: center; gap: 10px; min-height: 67px; padding: 12px 14px; }
 .market-heading h2 { font-size: 18px; letter-spacing: -.035em; }
+.quote-line { display: flex; align-items: baseline; gap: 8px; min-height: 34px; padding: 2px 14px 8px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.quote-line > span { font-size: 11px; font-weight: 650; }
+.quote-up { color: #527b22; } .quote-down { color: #9a4438; }
 .market-heading p { color: var(--muted); margin-top: 2px; font-size: 12px; }
 .market-code { margin-left: auto; color: #737c6e; font-size: 12px; font-weight: 750; letter-spacing: 1px; }
 .asset-icon.usdt { background: #dcebc6; color: #376b54; font-size: 19px; }

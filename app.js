@@ -5,7 +5,7 @@ let mode = 'login';
 let user = null;
 let walletVisible = false;
 let currentPage = 'home';
-const staticMode = location.hostname.endsWith('.github.io');
+const staticMode = location.hostname.endsWith('.github.io') || location.port === '8000' || location.protocol === 'file:';
 const accountsKey = 'spirit_coin_demo_accounts_v1';
 const sessionKey = 'spirit_coin_demo_session_v1';
 const walletKey = 'spirit_coin_demo_wallet_v1';
@@ -270,6 +270,32 @@ document.querySelectorAll('.period-button').forEach(button => button.addEventLis
   });
   byId('chart-updated').textContent = `Период: ${button.textContent} · графики TradingView`;
 }));
+async function updateQuotes() {
+  const nodes = [...document.querySelectorAll('[data-quote]')];
+  try {
+    const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether,bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true', { headers: { Accept: 'application/json' } });
+    if (!response.ok) throw new Error('quote request failed');
+    const quotes = await response.json();
+    const symbols = { tether: 'USDT', bitcoin: 'BTC', ethereum: 'ETH' };
+    for (const node of nodes) {
+      const quote = quotes[node.dataset.quote];
+      if (!quote || !Number.isFinite(quote.usd)) throw new Error('quote missing');
+      const change = Number(quote.usd_24h_change);
+      node.replaceChildren();
+      const price = document.createElement('strong');
+      price.textContent = `$${quote.usd.toLocaleString('en-US', { maximumFractionDigits: quote.usd >= 100 ? 2 : 5 })}`;
+      const movement = document.createElement('span');
+      movement.className = Number.isFinite(change) && change < 0 ? 'quote-down' : 'quote-up';
+      movement.textContent = Number.isFinite(change) ? `${change >= 0 ? '+' : ''}${change.toFixed(2)}% за 24 ч.` : 'Изменение за 24 ч. недоступно';
+      node.append(price, movement);
+      node.setAttribute('aria-label', `${symbols[node.dataset.quote]}: ${price.textContent}, ${movement.textContent}`);
+    }
+  } catch {
+    nodes.forEach(node => { node.textContent = 'Справочная цена временно недоступна'; });
+  }
+}
+updateQuotes();
+setInterval(updateQuotes, 60000);
 byId('open-wallet').addEventListener('click', showWallet);
 byId('hero-wallet').addEventListener('click', showWallet);
 byId('logout').addEventListener('click', async () => {
