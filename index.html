@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f3">
+  <title>Spirit Coin — криптокошелёк</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14V8H6a2 2 0 0 1 0-4"/><path d="M20 12h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="./" id="brand"><img src="./dragon.svg" alt="" width="47" height="50"><span>Spirit Coin</span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav-home active" href="#home" id="home-link">Главная</a>
+        <a href="#about" id="about-link">О нас</a>
+      </nav>
+      <div class="header-actions" id="guest-actions">
+        <button class="text-button" data-auth="login">Войти</button>
+        <button class="button button-dark small" data-auth="register">Регистрация <svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="header-actions" id="user-actions" hidden>
+        <button class="text-button" id="logout">Выйти</button>
+        <button class="button button-dark small" id="open-wallet">Мой кошелёк <svg class="icon"><use href="#wallet"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="landing">
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> КРИПТОКОШЕЛЁК</div>
+        <h1>Spirit Coin<span class="title-dot">.</span></h1>
+        <p class="lead">Ваше пространство для управления цифровыми активами.</p>
+        <p class="description">Храните информацию об активах и следите за балансом в одном удобном интерфейсе.</p>
+        <div class="hero-actions" id="guest-hero">
+          <button class="button button-dark" data-auth="register">Создать аккаунт <svg class="icon"><use href="#arrow"/></svg></button>
+          <button class="button button-outline" data-auth="login">Войти</button>
+        </div>
+        <div class="hero-actions" id="user-hero" hidden>
+          <button class="button button-dark" id="hero-wallet">Открыть кошелёк <svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Эмблема Spirit Coin с драконом и монетами Bitcoin, Ethereum и Litecoin">
+        <svg class="art-lines" viewBox="0 0 560 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#718160" stroke-opacity=".13" stroke-width="1"/></pattern></defs>
+          <rect width="560" height="440" fill="url(#grid)"/>
+          <g fill="none" stroke="#81936d" stroke-opacity=".42">
+            <circle cx="266" cy="215" r="166"/><circle cx="266" cy="215" r="187"/><circle cx="266" cy="215" r="209" stroke-dasharray="3 7"/>
+            <path d="M0 215h560M266 0v440" stroke-dasharray="4 7"/>
+          </g>
+          <g fill="#596b4b"><path d="M44 70h16m-8-8v16M493 102h16m-8-8v16M70 352h12m-6-6v12" stroke="#596b4b" stroke-width="1.5"/></g>
+        </svg>
+        <div class="art-tag"><span></span> SPIRIT / WALLET</div>
+        <img class="dragon-art" src="./dragon.svg" alt="">
+        <div class="coin coin-btc"><span>₿</span></div>
+        <div class="coin coin-eth"><svg viewBox="0 0 32 48"><path d="m16 0 16 25-16 9L0 25Z" fill="#303b33"/><path d="m16 38 16-9-16 19L0 29Z" fill="#303b33"/><path d="M16 0v34L0 25Z" fill="#819274"/></svg></div>
+        <div class="coin coin-ltc">Ł</div>
+        <div class="art-index">SC / 001</div>
+      </div>
+    </section>
+    <section class="about wrap" id="about">
+      <div class="section-heading">
+        <div><div class="eyebrow muted"><span class="line-mark"></span> О ПРОЕКТЕ</div><h2>О нас</h2></div>
+        <p>Spirit Coin объединяет основные инструменты для работы с цифровыми активами в простом и понятном интерфейсе.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#wallet"/></svg></span><span class="number">01</span></div><h3>Один кошелёк</h3><p>Все ваши активы и балансы в одном месте.</p></article>
+        <article class="feature"><div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#shield"/></svg></span><span class="number">02</span></div><h3>Защита аккаунта</h3><p>Пароль и защищённая сессия для входа в аккаунт.</p></article>
+        <article class="feature"><div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#layers"/></svg></span><span class="number">03</span></div><h3>Простой интерфейс</h3><p>Понятная структура на компьютере и телефоне.</p></article>
+      </div>
+    </section>
+  </main>
+  <main id="dashboard" class="wrap dashboard" hidden>
+    <div class="eyebrow"><span class="status-dot"></span> ЛИЧНЫЙ КАБИНЕТ</div>
+    <h1>Мой кошелёк<span class="title-dot">.</span></h1>
+    <p class="description" id="welcome"></p>
+    <div class="notice" id="dashboard-notice">Демонстрационный режим. Балансы не подключены к блокчейну, переводы недоступны.</div>
+    <h2>Активы</h2>
+    <div class="asset-list">
+      <div class="asset"><span class="asset-icon btc">₿</span><strong>Bitcoin</strong><span>0 BTC</span></div>
+      <div class="asset"><span class="asset-icon eth">◆</span><strong>Ethereum</strong><span>0 ETH</span></div>
+      <div class="asset"><span class="asset-icon ltc">Ł</span><strong>Litecoin</strong><span>0 LTC</span></div>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>Spirit Coin</span><span>© 2026 Spirit Coin</span></div></footer>
+  <dialog id="auth-dialog">
+    <div class="dialog-content">
+      <button class="close" id="close-dialog" aria-label="Закрыть">×</button>
+      <img class="dialog-logo" src="./dragon.svg" alt="">
+      <h2 id="auth-title">Вход</h2>
+      <p id="auth-description">Войдите в свой аккаунт Spirit Coin.</p>
+      <p class="static-notice" id="static-auth-notice" hidden>Демонстрационная регистрация работает только в этом браузере. Используйте тестовый пароль, который вы нигде больше не применяете.</p>
+      <form id="auth-form">
+        <label id="name-field" hidden>Имя<input name="name" autocomplete="name" maxlength="60"></label>
+        <label>Электронная почта<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Не менее 8 символов"></label>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="button button-dark submit" type="submit" id="submit-auth">Войти <svg class="icon"><use href="#arrow"/></svg></button>
+      </form>
+      <p class="switch"> <span id="switch-text">Нет аккаунта?</span> <button id="switch-auth" class="link-button">Зарегистрироваться</button></p>
+    </div>
+  </dialog>
+</body>
+</html>
