@@ -19,7 +19,7 @@
   </svg>
   <header class="site-header">
     <div class="header-inner wrap">
-      <a class="brand" href="./" id="brand"><span class="brand-mark"><img src="./dragon.svg" alt="" width="47" height="50"><svg class="santa-hat brand-hat" viewBox="0 0 32 25" aria-hidden="true"><path d="M5 18C7 9 12 4 22 3l5 14Z" fill="#c84039" stroke="#922d2a" stroke-width="1.2"/><path d="M4 16q11-5 24 0l1 5q-13-3-26 1Z" fill="#fff" stroke="#d5d9d4" stroke-width="1"/><circle cx="25" cy="4" r="3.5" fill="#fff" stroke="#d5d9d4"/></svg></span><span>Spirit Coin</span></a>
+      <a class="brand" href="./" id="brand"><span class="brand-mark"><img src="./dragon.svg" alt="" width="47" height="50"><svg class="santa-hat brand-hat" viewBox="0 0 32 25" aria-hidden="true"><path d="M5 18C7 9 12 4 22 3l5 14Z" fill="#c84039" stroke="#922d2a" stroke-width="1.2"/><path d="M4 16q11-5 24 0l1 5q-13-3-26 1Z" fill="#fff" stroke="#d5d9d4" stroke-width="1"/><circle cx="25" cy="4" r="3.5" fill="#fff" stroke="#d5d9d4"/></svg></span><span>Spirit Coin</span><span class="header-holiday-decor" aria-hidden="true">🎄🎁</span></a>
       <nav class="nav" aria-label="Основная навигация">
         <a class="nav-home active" href="#home" id="home-link">Главная</a>
         <a href="#about" id="about-link">О нас</a>
@@ -27,10 +27,12 @@
         <a href="#faq" id="faq-link">Вопросы</a>
       </nav>
       <div class="header-actions" id="guest-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Включить тёмную тему" title="Включить тёмную тему">☾</button>
         <button class="text-button" data-auth="login">Войти</button>
         <button class="button button-dark small" data-auth="register">Регистрация <svg class="icon"><use href="#arrow"/></svg></button>
       </div>
       <div class="header-actions" id="user-actions" hidden>
+        <button class="theme-toggle" id="theme-toggle-user" aria-label="Включить тёмную тему" title="Включить тёмную тему">☾</button>
         <button class="text-button" id="logout">Выйти</button>
         <button class="button button-dark small" id="open-wallet">Мой кошелёк <svg class="icon"><use href="#wallet"/></svg></button>
       </div>
@@ -101,7 +103,7 @@
     <h1>Курсы<span class="title-dot">.</span></h1>
     <p class="description page-intro">Графики USDT, Bitcoin и Ethereum. Данные показывает TradingView, они могут обновляться с задержкой.</p>
     <div class="chart-controls" role="group" aria-label="Период графика">
-      <span>Период</span><button class="period-button active" data-interval="60" aria-pressed="true">1Д</button><button class="period-button" data-interval="D" aria-pressed="false">1Н</button><button class="period-button" data-interval="W" aria-pressed="false">1М</button>
+      <span>Период</span><button class="period-button active" data-range="1D" data-interval="15" aria-pressed="true">1Д</button><button class="period-button" data-range="1W" data-interval="60" aria-pressed="false">1Н</button><button class="period-button" data-range="1M" data-interval="D" aria-pressed="false">1М</button><button class="period-button" data-range="12M" data-interval="D" aria-pressed="false">1Г</button><button class="period-button" data-range="ALL" data-interval="W" aria-pressed="false">Всё время</button>
       <span class="chart-updated" id="chart-updated">Виджет TradingView</span>
     </div>
     <div class="market-grid">
@@ -171,6 +173,7 @@
     <section class="history-section"><div class="history-heading"><h2>История операций</h2><button class="link-button" id="clear-history">Очистить демоисторию</button></div><div class="transactions" id="transactions"></div></section>
   </main>
   <footer class="footer"><div class="wrap footer-inner"><span>Spirit Coin · демонстрационный проект</span><span>© 2026 Spirit Coin</span></div></footer>
+  <button class="mobile-preview-toggle" id="mobile-preview-toggle" aria-pressed="false">Мобильный вид</button>
   <dialog id="auth-dialog">
     <div class="dialog-content">
       <button class="close" id="close-dialog" aria-label="Закрыть">×</button>

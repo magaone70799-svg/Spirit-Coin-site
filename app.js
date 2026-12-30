@@ -264,9 +264,8 @@ byId('clear-history').addEventListener('click', () => {
   saveWallet(data);
   renderWallet();
 });
-const chartPeriods = { '60': { interval: '15', range: '1D' }, D: { interval: '60', range: '1W' }, W: { interval: 'D', range: '1M' } };
 document.querySelectorAll('.period-button').forEach(button => button.addEventListener('click', () => {
-  const period = chartPeriods[button.dataset.interval];
+  const period = { interval: button.dataset.interval, range: button.dataset.range };
   document.querySelectorAll('.period-button').forEach(item => {
     const active = item === button;
     item.classList.toggle('active', active);
@@ -283,7 +282,7 @@ document.querySelectorAll('.period-button').forEach(button => button.addEventLis
     const script = document.createElement('script');
     script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
     script.async = true;
-    script.textContent = JSON.stringify({ autosize: true, symbol, interval: period.interval, range: period.range, timezone: 'Etc/UTC', theme: 'light', style: '1', locale: 'ru', enable_publishing: false, allow_symbol_change: false, calendar: false, support_host: 'https://www.tradingview.com' });
+    script.textContent = JSON.stringify({ autosize: true, symbol, interval: period.interval, range: period.range, timezone: 'Etc/UTC', theme: document.body.dataset.theme || 'light', style: '1', locale: 'ru', enable_publishing: false, allow_symbol_change: false, calendar: false, support_host: 'https://www.tradingview.com' });
     fresh.append(script);
   });
   byId('chart-updated').textContent = `Период: ${button.textContent} · графики TradingView`;
