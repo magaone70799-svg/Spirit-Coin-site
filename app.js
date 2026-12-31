@@ -355,7 +355,7 @@ async function createChristmasTree3d() {
   const canvas = byId('tree3d-canvas');
   if (!canvas) return;
   try {
-    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+    const THREE = await import('./vendor/three.module.min.js');
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
@@ -373,15 +373,19 @@ async function createChristmasTree3d() {
     key.position.set(-4, 8, 6); key.castShadow = true; scene.add(key);
     const rim = new THREE.PointLight(0x56c9d2, 18, 12); rim.position.set(4, 4, -3); scene.add(rim);
     const model = new THREE.Group(); model.scale.setScalar(.8); scene.add(model);
-    const green = new THREE.MeshStandardMaterial({ color: 0x16794d, roughness: .8, flatShading: true });
+    const needleCanvas = document.createElement('canvas'); needleCanvas.width=128; needleCanvas.height=128;
+    const needleCtx=needleCanvas.getContext('2d'); needleCtx.fillStyle='#26784e'; needleCtx.fillRect(0,0,128,128);
+    for(let i=0;i<1400;i++){const x=rand()*128,y=rand()*128;needleCtx.strokeStyle=rand()>.5?'#57996c':'#104d34';needleCtx.globalAlpha=.12+rand()*.28;needleCtx.lineWidth=.5+rand();needleCtx.beginPath();needleCtx.moveTo(x,y);needleCtx.lineTo(x-3-rand()*5,y-2);needleCtx.stroke();} needleCtx.globalAlpha=1;
+    const needleTexture=new THREE.CanvasTexture(needleCanvas); needleTexture.wrapS=needleTexture.wrapT=THREE.RepeatWrapping; needleTexture.colorSpace=THREE.SRGBColorSpace;
+    const green = new THREE.MeshStandardMaterial({ color: 0xffffff, map:needleTexture, roughness: .88, flatShading: false });
     const deepGreen = new THREE.MeshStandardMaterial({ color: 0x0b4d34, roughness: .88, flatShading: true });
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.13, .2, .75, 12), new THREE.MeshStandardMaterial({ color: 0x80502f, roughness: 1 }));
     trunk.position.y = .38; trunk.castShadow = true; model.add(trunk);
     const tiers = [{ y: .75, h: 1.28, r: 1.12 }, { y: 1.55, h: 1.35, r: .91 }, { y: 2.35, h: 1.35, r: .69 }, { y: 3.12, h: 1.25, r: .47 }];
     for (const tier of tiers) {
-      const mesh = new THREE.Mesh(new THREE.ConeGeometry(tier.r, tier.h, 8, 1), green);
+      const mesh = new THREE.Mesh(new THREE.ConeGeometry(tier.r, tier.h, 24, 5), green);
       mesh.position.y = tier.y; mesh.castShadow = true; mesh.receiveShadow = true; model.add(mesh);
-      const shadowCone = new THREE.Mesh(new THREE.ConeGeometry(tier.r * .99, tier.h * .98, 8, 1, true, Math.PI / 8, Math.PI), deepGreen);
+      const shadowCone = new THREE.Mesh(new THREE.ConeGeometry(tier.r * .99, tier.h * .98, 24, 3, true, Math.PI / 8, Math.PI), deepGreen);
       shadowCone.position.y = tier.y; shadowCone.rotation.y = Math.PI / 12; shadowCone.castShadow = true; model.add(shadowCone);
     }
     const gold = new THREE.MeshStandardMaterial({ color: 0xffc94f, metalness: .8, roughness: .22, emissive: 0x6a3600, emissiveIntensity: .35 });
@@ -399,18 +403,20 @@ async function createChristmasTree3d() {
     for (let row = 0; row < 5; row++) for (let j = 0; j < 18; j++) {
       const angle = j / 18 * Math.PI * 2 + row * .52; const y = .9 + row * .57;
       const radius = (1 - (y - .68) / 3.5) * 1.12 * .91;
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(.035, 8, 8), new THREE.MeshBasicMaterial({ color: lights[(j + row) % 3] }));
+      const lightColor=lights[(j+row)%3];
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 10), new THREE.MeshStandardMaterial({ color:lightColor, emissive:lightColor, emissiveIntensity:2.5, roughness:.18 }));
       bulb.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius); model.add(bulb);
+      if (j === 0 && row % 2 === 0) { const glow=new THREE.PointLight(lightColor,1.8,1.7); glow.position.copy(bulb.position); model.add(glow); }
     }
     const starShape = new THREE.Shape();
     for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2; const r = i % 2 ? .235 : .55; const x = Math.cos(a) * r; const y = Math.sin(a) * r; if (!i) starShape.moveTo(x, y); else starShape.lineTo(x, y); }
     starShape.closePath();
     const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape, { depth: .18, bevelEnabled: true, bevelSegments: 1, bevelSize: .035, bevelThickness: .045 }), gold);
-    star.position.set(0, 3.91, -.08); star.castShadow = true; model.add(star);
+    star.rotation.set(0,0,0); star.position.set(0, 3.91, -.08); star.castShadow = true; model.add(star);
     const starGem = new THREE.Mesh(new THREE.SphereGeometry(.105, 8, 6), new THREE.MeshStandardMaterial({ color: 0xfff0a3, emissive: 0xb86a08, emissiveIntensity: .65, metalness: .8, roughness: .18 }));
     starGem.position.set(0, 3.91, .13); model.add(starGem);
     const boxMats = [red, new THREE.MeshStandardMaterial({ color: 0x168e8a, metalness: .28, roughness: .3 }), new THREE.MeshStandardMaterial({ color: 0xa82e38, roughness: .32 }), new THREE.MeshStandardMaterial({ color: 0xd9a94c, metalness: .45, roughness: .35 })];
-    const gifts = [[-.65,.32,.72,.72,.62],[.25,.25,.82,.55,.72],[.9,.26,.45,.52,.5],[-.12,.28,.48,.42,.48],[.55,.62,.48,.42,.4]];
+    const gifts = [[-.65,.32,.72,.72,.62],[.25,.25,.82,.55,.72],[.9,.26,.45,.52,.5],[-.12,.28,.48,.42,.48],[.55,.62,.48,.42,.4],[-1.12,.25,-.2,.42,.48],[1.13,.3,-.25,.58,.55],[-.5,.25,-.78,.52,.5],[.45,.25,-.9,.4,.45]];
     gifts.forEach(([x,y,z,w,h,d],i) => {
       const box = new THREE.Group(); box.position.set(x,y,z);
       const mat = boxMats[i % boxMats.length];
