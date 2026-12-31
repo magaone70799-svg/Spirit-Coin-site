@@ -372,16 +372,16 @@ async function createChristmasTree3d() {
     const key = new THREE.DirectionalLight(0xffedc4, 4.5);
     key.position.set(-4, 8, 6); key.castShadow = true; scene.add(key);
     const rim = new THREE.PointLight(0x56c9d2, 18, 12); rim.position.set(4, 4, -3); scene.add(rim);
-    const model = new THREE.Group(); scene.add(model);
+    const model = new THREE.Group(); model.scale.setScalar(.8); scene.add(model);
     const green = new THREE.MeshStandardMaterial({ color: 0x16794d, roughness: .8, flatShading: true });
     const deepGreen = new THREE.MeshStandardMaterial({ color: 0x0b4d34, roughness: .88, flatShading: true });
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.13, .2, .75, 12), new THREE.MeshStandardMaterial({ color: 0x80502f, roughness: 1 }));
     trunk.position.y = .38; trunk.castShadow = true; model.add(trunk);
     const tiers = [{ y: .75, h: 1.28, r: 1.12 }, { y: 1.55, h: 1.35, r: .91 }, { y: 2.35, h: 1.35, r: .69 }, { y: 3.12, h: 1.25, r: .47 }];
     for (const tier of tiers) {
-      const mesh = new THREE.Mesh(new THREE.ConeGeometry(tier.r, tier.h, 12, 3), green);
+      const mesh = new THREE.Mesh(new THREE.ConeGeometry(tier.r, tier.h, 8, 1), green);
       mesh.position.y = tier.y; mesh.castShadow = true; mesh.receiveShadow = true; model.add(mesh);
-      const shadowCone = new THREE.Mesh(new THREE.ConeGeometry(tier.r * .99, tier.h * .98, 12, 1, true, Math.PI / 12, Math.PI), deepGreen);
+      const shadowCone = new THREE.Mesh(new THREE.ConeGeometry(tier.r * .99, tier.h * .98, 8, 1, true, Math.PI / 8, Math.PI), deepGreen);
       shadowCone.position.y = tier.y; shadowCone.rotation.y = Math.PI / 12; shadowCone.castShadow = true; model.add(shadowCone);
     }
     const gold = new THREE.MeshStandardMaterial({ color: 0xffc94f, metalness: .8, roughness: .22, emissive: 0x6a3600, emissiveIntensity: .35 });
@@ -392,7 +392,7 @@ async function createChristmasTree3d() {
     for (let i = 0; i < 34; i++) {
       const y = .68 + rand() * 2.95; const radius = (1 - (y - .68) / 3.5) * 1.12;
       const angle = rand() * Math.PI * 2; const r = radius * .9;
-      const ball = new THREE.Mesh(new THREE.SphereGeometry(.075 + rand() * .045, 12, 10), ornamentMats[i % ornamentMats.length]);
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(.075 + rand() * .045, 8, 6), ornamentMats[i % ornamentMats.length]);
       ball.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r); ball.castShadow = true; model.add(ball);
     }
     const lights = [0xffd76b, 0xf05e57, 0x65e5df];
@@ -403,10 +403,12 @@ async function createChristmasTree3d() {
       bulb.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius); model.add(bulb);
     }
     const starShape = new THREE.Shape();
-    for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2; const r = i % 2 ? .23 : .5; const x = Math.cos(a) * r; const y = Math.sin(a) * r; if (!i) starShape.moveTo(x, y); else starShape.lineTo(x, y); }
+    for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2; const r = i % 2 ? .235 : .55; const x = Math.cos(a) * r; const y = Math.sin(a) * r; if (!i) starShape.moveTo(x, y); else starShape.lineTo(x, y); }
     starShape.closePath();
-    const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape, { depth: .13, bevelEnabled: true, bevelSegments: 2, bevelSize: .045, bevelThickness: .05 }), gold);
-    star.position.set(0, 3.78, -.06); star.castShadow = true; model.add(star);
+    const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape, { depth: .18, bevelEnabled: true, bevelSegments: 1, bevelSize: .035, bevelThickness: .045 }), gold);
+    star.position.set(0, 3.91, -.08); star.castShadow = true; model.add(star);
+    const starGem = new THREE.Mesh(new THREE.SphereGeometry(.105, 8, 6), new THREE.MeshStandardMaterial({ color: 0xfff0a3, emissive: 0xb86a08, emissiveIntensity: .65, metalness: .8, roughness: .18 }));
+    starGem.position.set(0, 3.91, .13); model.add(starGem);
     const boxMats = [red, new THREE.MeshStandardMaterial({ color: 0x168e8a, metalness: .28, roughness: .3 }), new THREE.MeshStandardMaterial({ color: 0xa82e38, roughness: .32 }), new THREE.MeshStandardMaterial({ color: 0xd9a94c, metalness: .45, roughness: .35 })];
     const gifts = [[-.65,.32,.72,.72,.62],[.25,.25,.82,.55,.72],[.9,.26,.45,.52,.5],[-.12,.28,.48,.42,.48],[.55,.62,.48,.42,.4]];
     gifts.forEach(([x,y,z,w,h,d],i) => {
