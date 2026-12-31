@@ -372,7 +372,7 @@ async function createChristmasTree3d() {
     const key = new THREE.DirectionalLight(0xffedc4, 4.5);
     key.position.set(-4, 8, 6); key.castShadow = true; scene.add(key);
     const rim = new THREE.PointLight(0x56c9d2, 18, 12); rim.position.set(4, 4, -3); scene.add(rim);
-    const model = new THREE.Group(); model.scale.setScalar(.8); scene.add(model);
+    const model = new THREE.Group(); model.scale.setScalar(.96); scene.add(model);
     let seed = 41; const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const needleCanvas = document.createElement('canvas'); needleCanvas.width=128; needleCanvas.height=128;
     const needleCtx=needleCanvas.getContext('2d'); needleCtx.fillStyle='#26784e'; needleCtx.fillRect(0,0,128,128);
@@ -413,9 +413,9 @@ async function createChristmasTree3d() {
     starPoints.forEach(([x,y],i) => { if (!i) starShape.moveTo(x,y); else starShape.lineTo(x,y); });
     starShape.closePath();
     const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape, { depth: .18, bevelEnabled: true, bevelSegments: 1, bevelSize: .035, bevelThickness: .045 }), gold);
-    star.rotation.set(0,0,0); star.position.set(0, 3.91, -.08); star.castShadow = true; model.add(star);
+    star.rotation.set(0,0,0); star.position.set(0, 3.91, -.08); star.scale.setScalar(2/3); star.castShadow = true; model.add(star);
     const starGem = new THREE.Mesh(new THREE.SphereGeometry(.105, 8, 6), new THREE.MeshStandardMaterial({ color: 0xfff0a3, emissive: 0xb86a08, emissiveIntensity: .65, metalness: .8, roughness: .18 }));
-    starGem.position.set(0, 3.91, .13); model.add(starGem);
+    starGem.position.set(0, 3.91, .13); starGem.scale.setScalar(2/3); model.add(starGem);
     const boxMats = [red, new THREE.MeshStandardMaterial({ color: 0x168e8a, metalness: .28, roughness: .3 }), new THREE.MeshStandardMaterial({ color: 0xa82e38, roughness: .32 }), new THREE.MeshStandardMaterial({ color: 0xd9a94c, metalness: .45, roughness: .35 })];
     const gifts = [[-.65,.32,.72,.72,.62],[.25,.25,.82,.55,.72],[.9,.26,.45,.52,.5],[-.12,.28,.48,.42,.48],[.55,.62,.48,.42,.4],[-1.12,.25,-.2,.42,.48],[1.13,.3,-.25,.58,.55],[-.5,.25,-.78,.52,.5],[.45,.25,-.9,.4,.45]];
     gifts.forEach(([x,y,z,w,h,d],i) => {
