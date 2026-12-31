@@ -373,6 +373,7 @@ async function createChristmasTree3d() {
     key.position.set(-4, 8, 6); key.castShadow = true; scene.add(key);
     const rim = new THREE.PointLight(0x56c9d2, 18, 12); rim.position.set(4, 4, -3); scene.add(rim);
     const model = new THREE.Group(); model.scale.setScalar(.8); scene.add(model);
+    let seed = 41; const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const needleCanvas = document.createElement('canvas'); needleCanvas.width=128; needleCanvas.height=128;
     const needleCtx=needleCanvas.getContext('2d'); needleCtx.fillStyle='#26784e'; needleCtx.fillRect(0,0,128,128);
     for(let i=0;i<1400;i++){const x=rand()*128,y=rand()*128;needleCtx.strokeStyle=rand()>.5?'#57996c':'#104d34';needleCtx.globalAlpha=.12+rand()*.28;needleCtx.lineWidth=.5+rand();needleCtx.beginPath();needleCtx.moveTo(x,y);needleCtx.lineTo(x-3-rand()*5,y-2);needleCtx.stroke();} needleCtx.globalAlpha=1;
@@ -392,7 +393,6 @@ async function createChristmasTree3d() {
     const red = new THREE.MeshStandardMaterial({ color: 0xe34942, metalness: .22, roughness: .24 });
     const aqua = new THREE.MeshStandardMaterial({ color: 0x45d9ca, metalness: .5, roughness: .2, emissive: 0x064c46, emissiveIntensity: .22 });
     const ornamentMats = [gold, red, aqua];
-    let seed = 41; const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     for (let i = 0; i < 34; i++) {
       const y = .68 + rand() * 2.95; const radius = (1 - (y - .68) / 3.5) * 1.12;
       const angle = rand() * Math.PI * 2; const r = radius * .9;
