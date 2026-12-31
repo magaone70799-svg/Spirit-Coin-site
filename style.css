@@ -274,6 +274,10 @@ body.mobile-preview[data-theme="dark"] .nav { background:#182019f2; }
 .hero-hat { width:clamp(72px,9vw,112px); height:auto; aspect-ratio:32/25; left:42%; top:-1%; }
 .holiday-decor { width:180px; height:200px; right:3%; bottom:2%; perspective:700px; }
 .holiday-tree { width:130px; height:190px; right:18px; transform-origin:50% 70%; animation:tree-turn 9s ease-in-out infinite alternate; filter:drop-shadow(8px 8px 5px #14271a66); }
+.hero-hat { left:28%; top:18%; width:clamp(68px,8vw,92px); height:auto; aspect-ratio:32/25; transform:rotate(-18deg); }
+.holiday-tree { filter:drop-shadow(8px 8px 5px #14271a66) saturate(1.2); }
+.holiday-tree path:first-child { fill:#17633f; }
+@media (max-width:650px) { .hero-hat { left:27%; top:18%; width:58px; } }
 .holiday-gift { width:64px; height:56px; left:0; bottom:5px; filter:drop-shadow(4px 5px 3px #14271a66); }
 .holiday-gift.second { width:54px; height:48px; left:46px; bottom:52px; }
 .site-header::after { animation: garland-glow 1.8s ease-in-out infinite alternate; }
