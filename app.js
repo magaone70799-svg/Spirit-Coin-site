@@ -9,6 +9,10 @@ const staticMode = location.hostname.endsWith('.github.io') || location.port ===
 const accountsKey = 'spirit_coin_demo_accounts_v1';
 const sessionKey = 'spirit_coin_demo_session_v1';
 const walletKey = 'spirit_coin_demo_wallet_v1';
+const themeKey = 'spirit_coin_demo_theme_v1';
+const mobilePreviewKey = 'spirit_coin_mobile_preview_v1';
+document.body.dataset.theme = localStorage.getItem(themeKey) || 'light';
+document.body.classList.toggle('mobile-preview', localStorage.getItem(mobilePreviewKey) === 'on');
 const demoPrices = { BTC: 65000, ETH: 3200, USDT: 1 };
 const demoAssets = [
   { code: 'BTC', name: 'Bitcoin', icon: '₿', className: 'btc', unit: 'BTC' },
@@ -197,6 +201,39 @@ function syncLocation() {
   else if (currentPage !== 'home') window.scrollTo(0, 0);
 }
 document.querySelectorAll('[data-auth]').forEach(button => button.addEventListener('click', () => openAuth(button.dataset.auth)));
+function updateThemeButtons() {
+  const dark = document.body.dataset.theme === 'dark';
+  ['theme-toggle', 'theme-toggle-user'].forEach(id => {
+    const button = byId(id);
+    button.innerHTML = dark
+      ? '<svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+      : '<svg class="theme-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.8 8.8 0 1 0 20.2 15.5Z"/><path d="M16 3v3m-1.5-1.5h3M20 8v2m-1-1h2"/></svg>';
+    button.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    button.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+    button.setAttribute('aria-pressed', String(dark));
+  });
+}
+function setTheme(dark) {
+  document.body.dataset.theme = dark ? 'dark' : 'light';
+  localStorage.setItem(themeKey, dark ? 'dark' : 'light');
+  updateThemeButtons();
+  const activePeriod = document.querySelector('.period-button.active');
+  if (activePeriod) activePeriod.click();
+}
+['theme-toggle', 'theme-toggle-user'].forEach(id => byId(id).addEventListener('click', () => setTheme(document.body.dataset.theme !== 'dark')));
+updateThemeButtons();
+const previewToggle = byId('mobile-preview-toggle');
+function updatePreviewButton() {
+  const active = document.body.classList.contains('mobile-preview');
+  previewToggle.textContent = active ? 'Показать версию для ПК' : 'Предпросмотр мобильной версии';
+  previewToggle.setAttribute('aria-pressed', String(active));
+}
+previewToggle.addEventListener('click', () => {
+  document.body.classList.toggle('mobile-preview');
+  localStorage.setItem(mobilePreviewKey, document.body.classList.contains('mobile-preview') ? 'on' : 'off');
+  updatePreviewButton();
+});
+updatePreviewButton();
 byId('close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 byId('switch-auth').addEventListener('click', () => setMode(mode === 'login' ? 'register' : 'login'));
