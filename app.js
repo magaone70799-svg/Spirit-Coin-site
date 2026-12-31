@@ -38,6 +38,16 @@ for (let index = 0; index < snowCount; index += 1) {
   snowLayer.append(flake);
 }
 document.body.append(snowLayer);
+const garlandTargets = [document.querySelector('.site-header'), document.querySelector('.hero-art'), document.querySelector('.about'), byId('markets'), byId('faq'), byId('dashboard'), document.querySelector('.footer')].filter(Boolean);
+for (const target of garlandTargets) {
+  const garland = document.createElement('div'); garland.className = 'garland'; garland.setAttribute('aria-hidden','true');
+  for (let i=0;i<21;i++) {
+    const bulb=document.createElement('i'); bulb.className='garland-bulb';
+    bulb.style.left=`${i*5}%`; bulb.style.setProperty('--blink-delay',`${-((i*137)%1500)}ms`); bulb.style.setProperty('--blink-speed',`${650+(i*173)%950}ms`); bulb.style.setProperty('--bulb-color',['#ffcf60','#ef6259','#73e4d4','#fff0ad'][i%4]);
+    garland.append(bulb);
+  }
+  target.append(garland);
+}
 
 async function localAuth(path, body) {
   const accounts = JSON.parse(localStorage.getItem(accountsKey) || '{}');
