@@ -305,3 +305,25 @@ body.mobile-preview[data-theme="dark"] .nav { background:#182019f2; }
   *, *::before, *::after { transition: none !important; }
   .snow-layer { display: none; }
 }
+
+/* Fit the Santa hat to the dragon's forehead in the hero illustration. */
+.hero-hat { left:27%; top:16%; width:clamp(62px, 8.6vw, 112px); height:auto; aspect-ratio:32/25; transform:rotate(-20deg); transform-origin:50% 70%; }
+@media (max-width:650px) { .hero-hat { left:26%; top:16%; width:64px; } }
+body.mobile-preview .hero-hat { left:26%; top:16%; width:64px; }
+
+/* Dark theme contrast and logo treatment. */
+body[data-theme='dark'] .brand img { filter:brightness(0) invert(1); }
+body[data-theme='dark'] .dragon-art { filter:brightness(0) invert(1) drop-shadow(5px 7px 0 rgba(87, 105, 71, .17)); }
+body[data-theme='dark'] .button-dark { background:#c6f36b; color:#172019; }
+body[data-theme='dark'] .button-dark:hover { background:#d6fa91; }
+body[data-theme='dark'] .feature-icon { background:#34452f; color:#edf5df; }
+body[data-theme='dark'] .feature-icon .icon { stroke:#edf5df; }
+body[data-theme='dark'] .snow-layer { opacity:.58; }
+
+/* Final fit: move the larger hat onto the back of the dragon's head. */
+.hero-hat { left:40%; top:10%; width:clamp(74px, 10.3vw, 134px); height:auto; aspect-ratio:32/25; transform:rotate(14deg); transform-origin:50% 70%; }
+@media (max-width:650px) { .hero-hat { left:39%; top:12%; width:77px; } }
+body.mobile-preview .hero-hat { left:39%; top:12%; width:77px; }
+
+body[data-theme='dark'] .footer { background:#1b241d; color:#edf2e8; border-top:1px solid #354135; }
+body[data-theme='dark'] .footer-inner span:last-child { color:#b9c5b7; }
