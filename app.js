@@ -409,7 +409,8 @@ async function createChristmasTree3d() {
       if (j === 0 && row % 2 === 0) { const glow=new THREE.PointLight(lightColor,1.8,1.7); glow.position.copy(bulb.position); model.add(glow); }
     }
     const starShape = new THREE.Shape();
-    for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2; const r = i % 2 ? .235 : .55; const x = Math.cos(a) * r; const y = Math.sin(a) * r; if (!i) starShape.moveTo(x, y); else starShape.lineTo(x, y); }
+    const starPoints = [[0,.78],[.16,.22],[.62,.18],[.29,-.1],[.46,-.62],[0,-.34],[-.46,-.62],[-.29,-.1],[-.62,.18],[-.16,.22]];
+    starPoints.forEach(([x,y],i) => { if (!i) starShape.moveTo(x,y); else starShape.lineTo(x,y); });
     starShape.closePath();
     const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape, { depth: .18, bevelEnabled: true, bevelSegments: 1, bevelSize: .035, bevelThickness: .045 }), gold);
     star.rotation.set(0,0,0); star.position.set(0, 3.91, -.08); star.castShadow = true; model.add(star);
