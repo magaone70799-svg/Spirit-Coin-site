@@ -350,6 +350,89 @@ async function updateQuotes() {
 }
 updateQuotes();
 setInterval(updateQuotes, 60000);
+async function createChristmasTree3d() {
+  const wrap = byId('tree3d-canvas')?.parentElement;
+  const canvas = byId('tree3d-canvas');
+  if (!canvas) return;
+  try {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, wrap.clientWidth / wrap.clientHeight, .1, 50);
+    camera.position.set(6.6, 4.2, 8.2);
+    camera.lookAt(0, 1.85, 0);
+    scene.add(new THREE.HemisphereLight(0xe4f6ff, 0x233d2c, 2.2));
+    const key = new THREE.DirectionalLight(0xffedc4, 4.5);
+    key.position.set(-4, 8, 6); key.castShadow = true; scene.add(key);
+    const rim = new THREE.PointLight(0x56c9d2, 18, 12); rim.position.set(4, 4, -3); scene.add(rim);
+    const model = new THREE.Group(); scene.add(model);
+    const green = new THREE.MeshStandardMaterial({ color: 0x16794d, roughness: .8, flatShading: true });
+    const deepGreen = new THREE.MeshStandardMaterial({ color: 0x0b4d34, roughness: .88, flatShading: true });
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.13, .2, .75, 12), new THREE.MeshStandardMaterial({ color: 0x80502f, roughness: 1 }));
+    trunk.position.y = .38; trunk.castShadow = true; model.add(trunk);
+    const tiers = [{ y: .75, h: 1.28, r: 1.12 }, { y: 1.55, h: 1.35, r: .91 }, { y: 2.35, h: 1.35, r: .69 }, { y: 3.12, h: 1.25, r: .47 }];
+    for (const tier of tiers) {
+      const mesh = new THREE.Mesh(new THREE.ConeGeometry(tier.r, tier.h, 12, 3), green);
+      mesh.position.y = tier.y; mesh.castShadow = true; mesh.receiveShadow = true; model.add(mesh);
+      const shadowCone = new THREE.Mesh(new THREE.ConeGeometry(tier.r * .99, tier.h * .98, 12, 1, true, Math.PI / 12, Math.PI), deepGreen);
+      shadowCone.position.y = tier.y; shadowCone.rotation.y = Math.PI / 12; shadowCone.castShadow = true; model.add(shadowCone);
+    }
+    const gold = new THREE.MeshStandardMaterial({ color: 0xffc94f, metalness: .8, roughness: .22, emissive: 0x6a3600, emissiveIntensity: .35 });
+    const red = new THREE.MeshStandardMaterial({ color: 0xe34942, metalness: .22, roughness: .24 });
+    const aqua = new THREE.MeshStandardMaterial({ color: 0x45d9ca, metalness: .5, roughness: .2, emissive: 0x064c46, emissiveIntensity: .22 });
+    const ornamentMats = [gold, red, aqua];
+    let seed = 41; const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < 34; i++) {
+      const y = .68 + rand() * 2.95; const radius = (1 - (y - .68) / 3.5) * 1.12;
+      const angle = rand() * Math.PI * 2; const r = radius * .9;
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(.075 + rand() * .045, 12, 10), ornamentMats[i % ornamentMats.length]);
+      ball.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r); ball.castShadow = true; model.add(ball);
+    }
+    const lights = [0xffd76b, 0xf05e57, 0x65e5df];
+    for (let row = 0; row < 5; row++) for (let j = 0; j < 18; j++) {
+      const angle = j / 18 * Math.PI * 2 + row * .52; const y = .9 + row * .57;
+      const radius = (1 - (y - .68) / 3.5) * 1.12 * .91;
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(.035, 8, 8), new THREE.MeshBasicMaterial({ color: lights[(j + row) % 3] }));
+      bulb.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius); model.add(bulb);
+    }
+    const starShape = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2; const r = i % 2 ? .23 : .5; const x = Math.cos(a) * r; const y = Math.sin(a) * r; if (!i) starShape.moveTo(x, y); else starShape.lineTo(x, y); }
+    starShape.closePath();
+    const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape, { depth: .13, bevelEnabled: true, bevelSegments: 2, bevelSize: .045, bevelThickness: .05 }), gold);
+    star.position.set(0, 3.78, -.06); star.castShadow = true; model.add(star);
+    const boxMats = [red, new THREE.MeshStandardMaterial({ color: 0x168e8a, metalness: .28, roughness: .3 }), new THREE.MeshStandardMaterial({ color: 0xa82e38, roughness: .32 }), new THREE.MeshStandardMaterial({ color: 0xd9a94c, metalness: .45, roughness: .35 })];
+    const gifts = [[-.65,.32,.72,.72,.62],[.25,.25,.82,.55,.72],[.9,.26,.45,.52,.5],[-.12,.28,.48,.42,.48],[.55,.62,.48,.42,.4]];
+    gifts.forEach(([x,y,z,w,h,d],i) => {
+      const box = new THREE.Group(); box.position.set(x,y,z);
+      const mat = boxMats[i % boxMats.length];
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat); body.castShadow = true; body.receiveShadow = true; box.add(body);
+      const ribbon = new THREE.MeshStandardMaterial({ color: i % 2 ? 0xffdc7b : 0xf3e3bc, metalness:.35, roughness:.3 });
+      const band1 = new THREE.Mesh(new THREE.BoxGeometry(w + .012,.06,d + .012), ribbon); box.add(band1);
+      const band2 = new THREE.Mesh(new THREE.BoxGeometry(.07,h + .012,d + .014), ribbon); box.add(band2);
+      const bow = new THREE.Mesh(new THREE.TorusKnotGeometry(.11,.035,48,8,2,3), ribbon); bow.position.y = h / 2 + .09; bow.scale.set(1,.55,.8); box.add(bow);
+      model.add(box);
+    });
+    const platter = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.55, .12, 48), new THREE.MeshStandardMaterial({ color: 0x35b9b5, metalness:.62, roughness:.24 }));
+    platter.position.y = .03; platter.receiveShadow = true; platter.castShadow = true; model.add(platter);
+    const resize = () => { const w = wrap.clientWidth; const h = wrap.clientHeight; if (!w || !h) return; renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); };
+    new ResizeObserver(resize).observe(wrap);
+    wrap.classList.add('ready');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animate = () => { if (!still) model.rotation.y += .005; renderer.render(scene,camera); requestAnimationFrame(animate); };
+    animate();
+  } catch (error) {
+    byId('tree3d-status').textContent = 'Для 3D нужен доступ к библиотеке Three.js';
+    console.warn('3D tree could not load', error);
+  }
+}
+createChristmasTree3d();
 byId('open-wallet').addEventListener('click', showWallet);
 byId('hero-wallet').addEventListener('click', showWallet);
 byId('logout').addEventListener('click', async () => {

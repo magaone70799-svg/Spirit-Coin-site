@@ -274,10 +274,19 @@ body.mobile-preview[data-theme="dark"] .nav { background:#182019f2; }
 .hero-hat { width:clamp(72px,9vw,112px); height:auto; aspect-ratio:32/25; left:42%; top:-1%; }
 .holiday-decor { width:180px; height:200px; right:3%; bottom:2%; perspective:700px; }
 .holiday-tree { width:130px; height:190px; right:18px; transform-origin:50% 70%; animation:tree-turn 9s ease-in-out infinite alternate; filter:drop-shadow(8px 8px 5px #14271a66); }
+.holiday-tree { width:168px; height:238px; right:2px; animation:tree-turn 7s linear infinite; transform-style:preserve-3d; }
+.holiday-gift { width:64px; height:54px; left:0; bottom:2px; }
+.holiday-gift.second { width:55px; height:46px; left:46px; bottom:48px; }
+.coin-btc { left:54%; }
 .hero-hat { left:28%; top:18%; width:clamp(68px,8vw,92px); height:auto; aspect-ratio:32/25; transform:rotate(-18deg); }
 .holiday-tree { filter:drop-shadow(8px 8px 5px #14271a66) saturate(1.2); }
 .holiday-tree path:first-child { fill:#17633f; }
 @media (max-width:650px) { .hero-hat { left:27%; top:18%; width:58px; } }
+.tree3d-wrap { position:absolute; z-index:5; right:1%; bottom:0; width:min(42%,250px); height:86%; display:grid; place-items:center; perspective:850px; pointer-events:none; }
+#tree3d-canvas { display:block; width:100%; height:100%; }
+.tree3d-loading { position:absolute; right:8px; bottom:10px; padding:5px 8px; border-radius:8px; background:#f7f7ecdd; color:#34442e; font-size:10px; }
+.tree3d-wrap.ready .tree3d-loading { display:none; }
+@media(max-width:650px) { .tree3d-wrap { width:46%; height:75%; right:0; bottom:1%; } }
 .holiday-gift { width:64px; height:56px; left:0; bottom:5px; filter:drop-shadow(4px 5px 3px #14271a66); }
 .holiday-gift.second { width:54px; height:48px; left:46px; bottom:52px; }
 .site-header::after { animation: garland-glow 1.8s ease-in-out infinite alternate; }
